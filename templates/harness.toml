@@ -1,0 +1,46 @@
+# Project facts the harness scripts must not guess. The project owns this file.
+# Patterns: `*` stays in one folder, `**` crosses folders, `!` excludes.
+
+# "Changed files" are compared with this branch.
+base_branch = "<<fill: origin/main, or the branch work merges into>>"
+
+# A changed file here that no check covers fails the gate.
+source = ["<<fill: src/**>>"]
+
+# More documents whose links are checked. AGENTS.md, docs/ai/ and memory/ already are.
+docs = []
+
+# {files} becomes the changed files. {python} is the Python running the check.
+# Optional: cwd (folder to run in), needs (a path that must exist), setup (how to get it).
+[[check]]
+name = "<<fill: style>>"
+files = ["<<fill: src/**/*.ts>>"]
+run = "<<fill: npx eslint {files}>>"
+fix = "<<fill: npx eslint --fix {files}>>"
+
+[[check]]
+name = "harness"
+files = ["**/*.md", ".agents/**", ".claude/**", ".codex/**", "scripts/harness/**", "harness.toml", "harness.lock"]
+run = "{python} scripts/harness/check_harness.py"
+fix = "fix each listed problem"
+
+# Optional. Commands an agent must not run by accident (Claude Code hook).
+# [[guard]]
+# name = "whole test suite"
+# block = ["npm test", "npm run test"]
+# unless = ["--testPathPattern", "**/*.test.ts"]
+# message = "this runs the whole suite. Name the test files."
+
+# "adapted: <file that shows it>", "skipped: <reason>" or "blocked: <reason>"
+[principles]
+approval-gates = "<<fill>>"
+written-plans = "<<fill>>"
+safe-tests = "<<fill>>"
+feature-map = "<<fill>>"
+golden-path = "<<fill>>"
+one-gate = "<<fill>>"
+guards = "<<fill>>"
+orchestration = "<<fill>>"
+conditional-reading = "<<fill>>"
+memory = "<<fill>>"
+glossary = "<<fill>>"
