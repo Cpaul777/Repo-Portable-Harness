@@ -1,0 +1,3 @@
+interface:
+  display_name: "Safe Migration"
+  short_description: "Plan and check schema and data migrations"

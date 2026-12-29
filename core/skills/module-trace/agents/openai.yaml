@@ -1,0 +1,3 @@
+interface:
+  display_name: "Module Trace"
+  short_description: "Trace one action without editing code"

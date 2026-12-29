@@ -1,0 +1,2 @@
+Source: https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius
+Commit: dc596cc050ee187d0a3d67360e764e4c8238f543

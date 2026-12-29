@@ -1,0 +1,3 @@
+interface:
+  display_name: "Laravel Feature"
+  short_description: "Build a feature using the project's conventions"

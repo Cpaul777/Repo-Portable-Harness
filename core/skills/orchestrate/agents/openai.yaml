@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orchestrate"
+  short_description: "Split approved work between bounded roles"
+policy:
+  allow_implicit_invocation: false
