@@ -39,9 +39,13 @@ Rules for changes are in [AGENTS.md](AGENTS.md).
 
 ## Credits
 
-Many of the ideas come from [pstack](https://github.com/cursor/plugins/tree/main/pstack)
-by Lauren Tan. These skills are unmodified copies, each with its license and pinned
+The kit is inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) by
+Lauren Tan and [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock. If the
+kit does not suit your project, [ADAPT.md](ADAPT.md#6-when-the-kit-does-not-fit) says what to look
+for in each source.
+
+These skills are unmodified copies, each with its license and pinned
 source: `blast-radius`, `correct`, `create-verification-skill`,
 `maintain-verification-skill`, `reflect` and `why` from pstack; `grilling` and `handoff`
-from [mattpocock/skills](https://github.com/mattpocock/skills); `ponytail` and
+from mattpocock/skills; `ponytail` and
 `ponytail-review` from [ponytail](https://github.com/DietrichGebert/ponytail).
