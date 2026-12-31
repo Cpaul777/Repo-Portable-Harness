@@ -143,7 +143,7 @@ def check_agents(root):
         if agent.get("name") in names:
             problems.append(f"{rel}: duplicate name {agent['name']!r} (also {names[agent['name']]})")
         names[agent.get("name")] = rel
-    for path in sorted((root / ".claude/agents").glob("*.md")):
+    for path in sorted([*(root / ".claude/agents").glob("*.md"), *(root / ".agents/agents").glob("*.md")]):
         rel, meta = path.relative_to(root).as_posix(), frontmatter(path)
         problems += [f"{rel}: missing {field}" for field in ("name", "description") if not meta.get(field)]
         problems += [f"{rel}: references missing {ref}" for ref in
@@ -164,9 +164,9 @@ def anchors(path):
 
 
 def linked_docs(root, config):
-    """Harness documents, plus the project's own skills. Vendored skills keep their upstream links."""
+    """Harness documents, plus the project's own skills and agents. Vendored skills keep their upstream links."""
     vendored = [f".agents/skills/{skill.name}/" for skill in skills(root) if (skill / "SOURCE.md").is_file()]
-    patterns = DOCS + [".agents/skills/**/*.md"] + config.get("docs", [])
+    patterns = DOCS + [".agents/**/*.md"] + config.get("docs", [])
     return [f for f in repository_files(root) if matches(f, patterns) and not f.startswith(tuple(vendored))]
 
 

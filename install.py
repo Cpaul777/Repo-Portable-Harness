@@ -24,6 +24,7 @@ FOLDERS = {  # folder in the kit: folder in the target
     "core/skills": ".agents/skills",
     "core/roles/codex": ".codex/agents",
     "core/roles/claude": ".claude/agents",
+    "core/roles/antigravity": ".agents/agents",
     "core/scripts": "scripts/harness",
 }
 

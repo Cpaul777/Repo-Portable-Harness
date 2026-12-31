@@ -1,0 +1,22 @@
+{
+  "harness": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ../scripts/harness/guard_commands.py"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python ../scripts/harness/check.py --stop-hook",
+        "timeout": 120
+      }
+    ]
+  }
+}

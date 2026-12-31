@@ -1,7 +1,8 @@
-"""Claude Code PreToolUse hook: block the commands listed as [[guard]] in harness.toml.
+"""PreToolUse hook for Claude Code and Antigravity: block the commands listed as [[guard]] in harness.toml.
 
-Reads the hook JSON on stdin. Exits 2 with the guard's message when a Bash or
-PowerShell command matches `block` and no later argument matches `unless`.
+Reads the hook JSON on stdin. Blocks with the guard's message when a shell command
+matches `block` and no later argument matches `unless`. Claude Code expects exit 2 and
+the message on stderr; Antigravity expects exit 0 and a JSON decision on stdout.
 Anything it cannot parse is allowed: this stops accidents, it is not a sandbox.
 """
 import json
@@ -61,12 +62,19 @@ def blocked_by(command, guards):
 
 def main():
     try:
-        command = json.load(sys.stdin).get("tool_input", {}).get("command", "")
+        payload = json.load(sys.stdin.buffer)  # bytes: the Windows code page may not decode UTF-8
+        antigravity = "toolCall" in payload
+        command = (payload["toolCall"].get("args", {}).get("CommandLine", "") if antigravity
+                   else payload.get("tool_input", {}).get("command", ""))
         guards = load_config(ROOT).get("guard", [])
-    except (ValueError, AttributeError, HarnessError):
+    except (ValueError, AttributeError, TypeError, HarnessError):
         return 0
     if isinstance(command, str) and (guard := blocked_by(command, guards)):
-        print(f"Blocked: {guard.get('message', 'this command is guarded in harness.toml.')}", file=sys.stderr)
+        message = f"Blocked: {guard.get('message', 'this command is guarded in harness.toml.')}"
+        if antigravity:
+            print(json.dumps({"decision": "deny", "reason": message}))
+            return 0
+        print(message, file=sys.stderr)
         return 2
     return 0
 

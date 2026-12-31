@@ -1,8 +1,8 @@
 # Repo Portable Harness
 
-A setup for coding agents (Claude Code and Codex) that adapts to any repository. It is
-not a framework to copy. The rules and proofs are the same everywhere; an agent works
-out what they look like in each project from that project's own code.
+A setup for coding agents (Claude Code, Codex and Antigravity CLI) that adapts to any
+repository. It is not a framework to copy. The rules and proofs are the same everywhere;
+an agent works out what they look like in each project from that project's own code.
 
 ## Use it
 

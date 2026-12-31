@@ -1,7 +1,8 @@
 # Repository instructions
 
 These apply throughout the repository. Linked documents are conditional: read only
-the sections the task needs. A subdirectory's own `AGENTS.md` adds rules for it.
+the sections the task needs. A subdirectory's own `AGENTS.md` adds rules for it: read it
+before working there.
 
 ## When to plan, when to wait
 

@@ -46,5 +46,5 @@ A skill with a `SOURCE.md` is an unmodified upstream copy. These rules win over 
 ## Adding a project skill
 
 Write it in `.agents/skills/<name>/SKILL.md` with `name` and `description`
-frontmatter, then run `scripts/harness/check_harness.py --sync`. Codex reads the
-original. Claude Code finds it through the generated pointer.
+frontmatter, then run `scripts/harness/check_harness.py --sync`. Codex and
+Antigravity read the original. Claude Code finds it through the generated pointer.

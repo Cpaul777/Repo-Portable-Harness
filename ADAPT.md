@@ -70,9 +70,11 @@ Work on a branch. Do not change application code.
 5. **Write the adapted files** from `KIT/templates/`. Fill every `<<fill>>` and delete rows
    that do not apply.
    - `AGENTS.template.md` becomes `AGENTS.md`, under about 120 lines. `CLAUDE.md` contains
-     `@AGENTS.md`. Merge with existing files; do not replace them.
-   - Merge `claude-settings.json` into `.claude/settings.json`, and `codex-config.toml` into
-     `.codex/config.toml`. Use the Python command that works on the team's machines.
+     `@AGENTS.md`. Antigravity (`agy`) reads `AGENTS.md` itself, so it needs no `GEMINI.md`.
+     Merge with existing files; do not replace them.
+   - Merge `claude-settings.json` into `.claude/settings.json`, `codex-config.toml` into
+     `.codex/config.toml`, and `antigravity-hooks.json` into `.agents/hooks.json`. Use the
+     Python command that works on the team's machines.
    - Build the feature map with `create-verification-skill`.
 6. **Prove each principle** with its proof column. Seed a mistake for each check, see it
    fail, and undo it. Clean up what you started.

@@ -124,6 +124,39 @@ class Gate(Repository):
             self.assertEqual(self.check("--stop-hook", input=payload).returncode, expected)
         self.assertEqual(self.check("--stop-hook", input="nonsense").returncode, 0)
 
+    def test_antigravity_stop_hook_continues_once_and_only_when_the_main_agent_is_done(self):
+        self.write("src/a.txt", "\t")
+        log = self.write(".git/log.jsonl", json.dumps({"created_at": "2020-01-01T00:00:00Z"}))
+        done = {"conversationId": "a", "rootConversationId": "a", "transcriptPath": str(log), "fullyIdle": True,
+                "terminationReason": "NO_TOOL_CALL", "continuationActive": False, "lastUserInput": "\u201dhi\u201d"}
+        for change, blocks in (({}, True), ({"continuationActive": True}, False), ({"rootConversationId": "b"}, False),
+                               ({"fullyIdle": False}, False), ({"terminationReason": "USER_CANCELED"}, False)):
+            with self.subTest(change):
+                payload = json.dumps(done | change, ensure_ascii=False)
+                result = self.check("--stop-hook", input=payload, encoding="utf-8")
+                self.assertEqual((result.returncode, result.stderr), (0, ""))
+                if blocks:
+                    answer = json.loads(result.stdout)
+                    self.assertEqual(answer["decision"], "continue")
+                    self.assertIn("Fix: remove tabs from src/a.txt", answer["reason"])
+                else:
+                    self.assertEqual(result.stdout, "")
+
+    def test_guard_hook_answers_each_agent_in_its_own_format(self):
+        with (self.root / "harness.toml").open("a") as file:
+            file.write('[[guard]]\nblock = ["npm test"]\nmessage = "name the files"\n')
+        def guard(payload):
+            return self.python("scripts/harness/guard_commands.py", encoding="utf-8",
+                               input=json.dumps(payload | {"lastUserInput": "\u201dhi\u201d"}, ensure_ascii=False))
+        for command, blocked in (("npm test", True), ("npm ci", False)):
+            with self.subTest(command):
+                claude = guard({"tool_input": {"command": command}})
+                self.assertEqual((claude.returncode, "name the files" in claude.stderr), (2 if blocked else 0, blocked))
+                agy = guard({"toolCall": {"name": "run_command", "args": {"CommandLine": command}}})
+                self.assertEqual((agy.returncode, agy.stderr), (0, ""))
+                answer = {"decision": "deny", "reason": "Blocked: name the files"} if blocked else None
+                self.assertEqual(json.loads(agy.stdout) if agy.stdout else None, answer)
+
 
 class Harness(Repository):
     def problem(self, text):
@@ -150,6 +183,11 @@ class Harness(Repository):
         with (self.root / ".agents/skills/README.md").open("a") as file:
             file.write("more\n")
         self.problem(".agents/skills/README.md: core file was edited")
+
+    def test_reports_a_broken_antigravity_agent(self):
+        self.write(".agents/agents/own.md", "---\nname: own\n---\nFollow `.codex/agents/gone.toml`.\n")
+        self.problem(".agents/agents/own.md: missing description")
+        self.problem(".agents/agents/own.md: references missing .codex/agents/gone.toml")
 
     def test_reports_ignored_core_files(self):
         self.write(".gitignore", ".codex/\n")

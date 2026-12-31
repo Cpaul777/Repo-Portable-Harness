@@ -7,7 +7,8 @@ disable-model-invocation: true
 # Orchestrate
 
 You are the parent. You keep scope, approvals, integration and the final result.
-In Claude Code, also read [Claude Code](references/claude-code.md).
+In Claude Code, also read [Claude Code](references/claude-code.md). In Antigravity, start
+the role agents in `.agents/agents/` with `invoke_subagent` (`harness-mapper` and so on).
 
 ## Decide whether to split
 

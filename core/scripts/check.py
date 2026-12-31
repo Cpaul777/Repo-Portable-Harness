@@ -2,11 +2,12 @@
 
     python scripts/harness/check.py              files that differ from base_branch, plus new ones
     python scripts/harness/check.py --all        every check on every file
-    python scripts/harness/check.py --stop-hook  Claude Code Stop hook (hook JSON on stdin)
+    python scripts/harness/check.py --stop-hook  Claude Code or Antigravity Stop hook (hook JSON on stdin)
 
-Prints each failure with its fix. Exits 1 on failure, or 2 in hook mode so the
-agent is sent back to fix it. A changed source file that no check covers is a
-failure: otherwise a wrong path in harness.toml would look like a pass.
+Prints each failure with its fix. Exits 1 on failure. In hook mode it sends the agent
+back to fix it: exit 2 for Claude Code, a JSON decision for Antigravity. A changed
+source file that no check covers is a failure: otherwise a wrong path in harness.toml
+would look like a pass.
 """
 import json
 import os
@@ -95,25 +96,33 @@ def session_start(transcript):
     try:
         with open(transcript, encoding="utf-8") as lines:
             for line in lines:
-                if stamp := json.loads(line).get("timestamp"):
+                entry = json.loads(line)
+                if stamp := entry.get("timestamp") or entry.get("created_at"):  # Claude Code or Antigravity
                     return datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp()
     except (OSError, ValueError, AttributeError, TypeError):
         pass
     return None
 
 
-def hook_start():
-    """When this session started, or None when the hook must let the agent stop."""
+def read_hook():
+    """(session start, is Antigravity). The start is None when the hook must let the agent stop."""
     try:
-        payload = json.load(sys.stdin)
-        return None if payload.get("stop_hook_active") else session_start(payload.get("transcript_path"))
-    except (ValueError, AttributeError):
-        return None
+        payload = json.load(sys.stdin.buffer)  # bytes: the Windows code page may not decode UTF-8
+        if "conversationId" not in payload:
+            return None if payload.get("stop_hook_active") else session_start(payload.get("transcript_path")), False
+        # Antigravity also fires Stop for subagents, cancelled turns, and a parent waiting for background work.
+        finished = (payload.get("terminationReason") == "NO_TOOL_CALL" and payload.get("fullyIdle")
+                    and payload.get("rootConversationId", payload["conversationId"]) == payload["conversationId"])
+        if payload.get("continuationActive") or not finished:
+            return None, True
+        return session_start(payload.get("transcriptPath")), True
+    except (ValueError, AttributeError, TypeError):
+        return None, False
 
 
 def main(argv):
     hook = "--stop-hook" in argv
-    start = hook_start() if hook else None
+    start, antigravity = read_hook() if hook else (None, False)
     if hook and start is None:  # repeat stop or unreadable input: never trap the agent
         return 0
     failures, ran = [], []
@@ -133,9 +142,12 @@ def main(argv):
     except HarnessError as error:
         failures.append(f"[setup] {error}")
     if failures:
-        out = sys.stderr if hook else sys.stdout
-        print("\n\n".join(failures), file=out)
-        print(f"\n{len(failures)} check(s) failed. Rerun: python scripts/harness/check.py", file=out)
+        failures.append(f"{len(failures)} check(s) failed. Rerun: python scripts/harness/check.py")
+        report = "\n\n".join(failures)
+        if antigravity:
+            print(json.dumps({"decision": "continue", "reason": report}))
+            return 0
+        print(report, file=sys.stderr if hook else sys.stdout)
         return 2 if hook else 1
     if not hook:
         print("check OK: " + (", ".join(ran) or "no changed files that need a check"))

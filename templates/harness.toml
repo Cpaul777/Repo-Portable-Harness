@@ -24,7 +24,7 @@ files = ["**/*.md", ".agents/**", ".claude/**", ".codex/**", "scripts/harness/**
 run = "{python} scripts/harness/check_harness.py"
 fix = "fix each listed problem"
 
-# Optional. Commands an agent must not run by accident (Claude Code hook).
+# Optional. Commands an agent must not run by accident (Claude Code and Antigravity hook).
 # [[guard]]
 # name = "whole test suite"
 # block = ["npm test", "npm run test"]
