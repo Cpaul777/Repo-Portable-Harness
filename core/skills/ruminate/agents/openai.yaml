@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ruminate"
+  short_description: "Find lessons in past conversations"
+policy:
+  allow_implicit_invocation: false

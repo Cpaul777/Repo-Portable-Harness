@@ -49,3 +49,5 @@ source: `blast-radius`, `correct`, `create-verification-skill`,
 `maintain-verification-skill`, `reflect` and `why` from pstack; `grilling` and `handoff`
 from mattpocock/skills; `ponytail` and
 `ponytail-review` from [ponytail](https://github.com/DietrichGebert/ponytail).
+`ruminate` is adapted from [brainmaxxing](https://github.com/poteto/brainmaxxing) by Lauren Tan
+and maintained here.
