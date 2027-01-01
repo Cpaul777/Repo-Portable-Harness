@@ -17,10 +17,27 @@ replaces an approval.
 | Create or audit the verification skill (by name) | `create-verification-skill`, `maintain-verification-skill` |
 | Check what a change could break elsewhere (by name) | `blast-radius` |
 | Explain why something is built this way (by name) | `why` |
-| Learn from a session, or stop a repeated mistake (by name) | `reflect`, `correct` |
+| Learn from this session, or stop a repeated mistake (by name) | `reflect`, `correct` |
+| Find lessons in past conversations (by name) | `ruminate` |
 | Pass the work to a new session (by name) | `handoff` |
 
 "By name" means only when the user asks for that skill.
+
+## Where a lesson goes
+
+Use the first row that fits. Agents miss written rules; a failing check stops them.
+
+| The lesson | Goes to |
+| --- | --- |
+| A script, type or test could catch it | That check, instead of a note. Propose it. |
+| How one skill should work | That skill. For a kit or copied skill, `docs/ai/skills.md`. |
+| A trap that keeps catching people | `docs/ai/gotchas.md` |
+| A rule every task needs | `AGENTS.md`, only if no linked document fits |
+| Something true about the project that was hard to find | `memory/facts.md` |
+| A choice the user made, and why | `memory/decisions.md` |
+| Work still to do | `memory/tasks/` |
+
+Without a `memory/` folder, put those in the project document closest to the subject.
 
 ## Overrides for copied skills
 
@@ -35,8 +52,8 @@ A skill with a `SOURCE.md` is an unmodified upstream copy. These rules win over 
 - **`maintain-verification-skill`:** read the sources directly instead of starting
   one subagent per feature.
 - **`correct`:** report the mistake classes and proposed fixes first. Edit after approval.
-- **`reflect`:** after approval, edit the project's own skills. For a kit or copied
-  skill, write the lesson in `docs/ai/skills.md`.
+- **`reflect`:** choose each destination from "Where a lesson goes", not only skills. Edit
+  after approval.
 - **`why`:** if pull request discussions are unavailable, use Git history and
   `memory/decisions.md`, and say what was not checked.
 - **`grilling`:** look up facts directly.

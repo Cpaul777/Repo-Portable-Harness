@@ -117,6 +117,7 @@ of ideas from these sources, so go back to them instead of forcing it.
 | --- | --- |
 | [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan | Proving behavior in the running app, finding what a change could break, turning repeated mistakes into guards, tracing why code is the way it is |
 | [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock | Questioning a plan before building, domain terms, throwaway prototypes, research, planning work too big for one session, handoffs |
+| [brainmaxxing](https://github.com/poteto/brainmaxxing) by Lauren Tan | Learning from past conversations |
 | [ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert | Keeping a change as small as possible, and reviewing for that |
 
 1. **Say what does not fit, and why**, in the plan from section 3. Propose the replacement
